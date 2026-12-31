@@ -1,0 +1,15 @@
+{
+  "models": {"creator": "gemini-helium", "player": "gemini-3.5-flash-lite"},
+  "rpm": {"creator": 5, "player": 15},
+  "dates": {
+    "train": ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26"],
+    "validation": "2026-12-27",
+    "test": ["2026-12-29", "2026-12-30", "2026-12-21"]
+  },
+  "creator": {
+    "difficulty": {"sports": 3, "entertainment": 3, "current_affairs": 3},
+    "topic_mix": {"sports": 3, "entertainment": 2, "current_affairs": 3},
+    "headline_share": 0.4,
+    "rules": []
+  }
+}
