@@ -1,4 +1,5 @@
 import json, re
+from agent import review
 from grid import build, SIZE, ACROSS
 from llm import ask
 
@@ -48,25 +49,36 @@ def distance(placed, pool, settings):
     return mix + abs(sum(p["in_headline"] for p in picked) - 8 * settings["headline_share"])
 
 def make_puzzle(cfg, settings, news, date, puzzle_id):
-    pool, grids = {}, []
+    pool = {}
+
+    def choose_grid():
+        if len(pool) < 8:
+            return None
+        grids = [g for s in range(6) if (g := build(list(pool), seconds=5, seed=s))]
+        return min(grids, key=lambda g: distance(g[1], pool, settings)) if grids else None
+
+    grid = None
     for attempt in range(3):
         add_valid(pool, extract(cfg, settings, news, attempt), news)
-        if len(pool) >= 8:
-            grids = [g for s in range(6) if (g := build(list(pool), seconds=5, seed=s))]
-        if grids:
+        grid = choose_grid()
+        if grid:
             break
-    if not grids:
+    if not grid:
         raise RuntimeError(f"No grid for {date} from {len(pool)} candidates")
-    cells, placed = min(grids, key=lambda g: distance(g[1], pool, settings))
-    grid = ["".join(cells[(r, c)][0] if (r, c) in cells else "#" for c in range(SIZE))
+
+    log = []
+    if settings.get("use_test_clue"):
+        grid, log = review(cfg, pool, news, choose_grid)
+
+    cells, placed = grid
+    rows = ["".join(cells[(r, c)][0] if (r, c) in cells else "#" for c in range(SIZE))
             for r in range(SIZE)]
     starts = sorted({(r, c) for _, r, c, _ in placed})
-    words = []
-    for answer, r, c, d in placed:
-        info = pool[answer]
-        words.append({
-            "id": f"{starts.index((r, c)) + 1}{'A' if d == ACROSS else 'D'}",
-            "direction": "across" if d == ACROSS else "down",
-            "row": r + 1, "col": c + 1, "answer": answer,
-            "clue": info["clue"], "topic": info["topic"], "source": info["source"]})
-    return {"puzzle_id": puzzle_id, "news_date": date, "grid": grid, "words": words}
+    words = [{
+        "id": f"{starts.index((r, c)) + 1}{'A' if d == ACROSS else 'D'}",
+        "direction": "across" if d == ACROSS else "down",
+        "row": r + 1, "col": c + 1, "answer": w,
+        "clue": pool[w]["clue"], "topic": pool[w]["topic"], "source": pool[w]["source"]
+    } for w, r, c, d in placed]
+    return {"puzzle_id": puzzle_id, "news_date": date, "grid": rows,
+            "words": words, "agent_log": log}
