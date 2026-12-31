@@ -1,11 +1,10 @@
 import random
+import time
 
 SIZE = 9
 TARGET = 8
 ACROSS, DOWN = (0, 1), (1, 0)
-import time
 
-start = time.perf_counter()
 def fits(cells, word, r, c, d):
     """Return the number of crossings, or None if the placement is illegal."""
     dr, dc = d
@@ -64,7 +63,9 @@ def options(cells, words, used):
     found.sort(key=lambda x: -x[0])  # most crossings first
     return found
 
-def search(cells, words, placed, budget):
+def search(cells, words, placed, budget, deadline=None):
+    if deadline is not None and time.perf_counter() >= deadline:
+        return False
     if len(placed) == TARGET:
         return True
     budget[0] -= 1
@@ -74,100 +75,42 @@ def search(cells, words, placed, budget):
     for _, word, r, c, d in options(cells, words, used):
         place(cells, word, r, c, d)
         placed.append((word, r, c, d))
-        if search(cells, words, placed, budget):
+        if search(cells, words, placed, budget, deadline):
             return True
         placed.pop()
         remove(cells, word, r, c, d)
     return False
 
-def build(words, attempts=200, seed=0):
+def build(words, attempts=200, seed=0, seconds=None):
     random.seed(seed)
+    deadline = None if seconds is None else time.perf_counter() + seconds
     words = sorted({w.upper() for w in words if w.isalpha() and 3 <= len(w) <= SIZE})
     for _ in range(attempts):
+        if deadline is not None and time.perf_counter() >= deadline:
+            break
         first = random.choice(words)
         r, c = SIZE // 2, (SIZE - len(first)) // 2
         cells, placed = {}, [(first, r, c, ACROSS)]
         place(cells, first, r, c, ACROSS)
-        if search(cells, words, placed, [2000]):
+        if search(cells, words, placed, [2000], deadline):
             return cells, placed
     return None
 
 if __name__ == "__main__":
-    words = """
-war aid law ban tax oil
-GDP CEO MP vote poll
-deal pact bill case court
-news data leak hack cyber
-fire flood storm quake rain
-heat snow wind crash death
-fraud probe trial arrest jail
-fund loan debt rate hike
-cost price trade stock share
-bank cash bond asset profit
-loss wage jobs labor union
-firm brand sales launch
-merger deal rival giant
-vote party power state
-mayor judge court senate
-minister leader reform rights
-peace talks envoy summit
-border army navy troop
-drone missile rocket space
-earth mars lunar orbit
-goal team match score
-win loss draw race
-cricket match coach squad
-bat ball runs pitch
-medal prize event final
-league club player
-film star actor drama
-song album music band
-singer award stage show
-movie cast scene
-trend viral post tweet
-app tech AI chip code
-cloud robot model agent
-smart phone web site
-data fraud scam
-green solar power waste
-carbon clean fuel plant
-earth ocean river coast
-health virus fever drug
-vaccine nurse care ward
-study test lab brain
-book art game chess
-school child youth exam
-storm surge flood risk
-""".split()
+    words = """cricket wicket medal trailer album actor singer market budget
+    election minister stadium striker captain film concert award rocket
+    startup tariff court senate league coach record studio drama bank
+    trade summit""".split()
 
-    success = 0
-    failed = 0
-
-    for seed in range(51):
-        start = time.perf_counter()
-
-        result = build(words, attempts=20, seed=seed)
-
-        elapsed = time.perf_counter() - start
-        if result is None:
-            print("No grid found")
-        else:
-            cells, placed = result
-            for r in range(SIZE):
-                print("".join(cells[(r, c)][0] if (r, c) in cells else "#" for c in range(SIZE)))
-            starts = sorted({(r, c) for _, r, c, _ in placed})
-            for word, r, c, d in placed:
-                number = starts.index((r, c)) + 1
-                label = f"{number}{'A' if d == ACROSS else 'D'}"
-                print(label, word, "row", r + 1, "col", c + 1)
-        if result:
-            success += 1
-            print(f"Seed {seed}: SUCCESS | {elapsed:.3f}s", flush=True)
-        else:
-            failed += 1
-            print(f"Seed {seed}: FAILED  | {elapsed:.3f}s", flush=True)
-
-    print("\nFINAL RESULTS")
-    print("Successful:", success)
-    print("Failed:", failed)
-    print("Success rate:", round(success / 51 * 100, 2), "%")
+    result = build(words)
+    if result is None:
+        print("No grid found")
+    else:
+        cells, placed = result
+        for r in range(SIZE):
+            print("".join(cells[(r, c)][0] if (r, c) in cells else "#" for c in range(SIZE)))
+        starts = sorted({(r, c) for _, r, c, _ in placed})
+        for word, r, c, d in placed:
+            number = starts.index((r, c)) + 1
+            label = f"{number}{'A' if d == ACROSS else 'D'}"
+            print(label, word, "row", r + 1, "col", c + 1)
