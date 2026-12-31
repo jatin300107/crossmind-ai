@@ -1,0 +1,17 @@
+{
+  "difficulty": {
+    "sports": 4,
+    "entertainment": 4,
+    "current_affairs": 4
+  },
+  "topic_mix": {
+    "sports": 3,
+    "entertainment": 2,
+    "current_affairs": 3
+  },
+  "headline_share": 0.3,
+  "rules": [
+    "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+    "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms."
+  ]
+}

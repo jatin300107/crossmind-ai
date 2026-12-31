@@ -1,0 +1,167 @@
+[
+  {
+    "round": 1,
+    "date": "2026-12-22",
+    "solved": {
+      "sports_fan": 8,
+      "entertainment_fan": 8,
+      "current_affairs_fan": 8
+    },
+    "changes": {
+      "difficulty": {
+        "from": {
+          "sports": 3,
+          "entertainment": 3,
+          "current_affairs": 3
+        },
+        "to": {
+          "sports": 4,
+          "entertainment": 4,
+          "current_affairs": 4
+        }
+      },
+      "headline_share": {
+        "from": 0.4,
+        "to": 0.3
+      },
+      "rules": {
+        "from": [],
+        "to": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms."
+        ]
+      }
+    },
+    "reason": "Every persona solved all 8 words, mostly on the first guess, because clues relied on general knowledge and direct giveaways. Slightly increasing difficulty across all topics, reducing headline_share by 0.1, and tightening clue phrasing should pull scores down toward the 5-6 range while keeping topic_mix unchanged for a controlled adjustment."
+  },
+  {
+    "round": 2,
+    "date": "2026-12-23",
+    "solved": {
+      "sports_fan": 6,
+      "entertainment_fan": 4,
+      "current_affairs_fan": 6
+    },
+    "changes": {
+      "difficulty": {
+        "from": {
+          "sports": 4,
+          "entertainment": 4,
+          "current_affairs": 4
+        },
+        "to": {
+          "sports": 4,
+          "entertainment": 5,
+          "current_affairs": 4
+        }
+      },
+      "headline_share": {
+        "from": 0.3,
+        "to": 0.4
+      },
+      "rules": {
+        "from": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms."
+        ],
+        "to": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms.",
+          "Avoid arbitrary first names or obscure minor-entity names that cannot be reasonably inferred without reading the full article."
+        ]
+      }
+    },
+    "reason": "Every persona solved all of its own topic's words, but entertainment clues (KAEL, FORD) were solved by all three personas while two sports (POACHER, HOPP) and two current_affairs words (ONDRA, ARTHUR) were missed by out-of-topic readers, leaving entertainment_fan at 4 (and giving up) while the others hit 6. Raising entertainment difficulty by 1 keeps sports_fan and current_affairs_fan balanced in 5-6, while increasing headline_share by 0.1 (to 0.4) and discouraging un-inferable first names or obscure minor-entity names should lift entertainment_fan into the 5-6 range without reverting to giveaways. Keeping topic_mix unchanged isolates these adjustments."
+  },
+  {
+    "round": 3,
+    "date": "2026-12-24",
+    "solved": {
+      "sports_fan": 5,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 5
+    },
+    "changes": {},
+    "reason": "All three personas landed inside the 5-6 target (sports_fan: 5, entertainment_fan: 6, current_affairs_fan: 5), none gave up, and each solved all of its own topic's words. Although current_affairs clues were slightly easier out-of-topic than sports clues, raising current_affairs difficulty would risk dropping sports_fan below 5, while easing sports would risk pushing entertainment_fan above 6. Holding all settings and rules steady lets us verify that this balance persists across rounds before making any further adjustment."
+  },
+  {
+    "round": 4,
+    "date": "2026-12-25",
+    "solved": {
+      "sports_fan": 8,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 7
+    },
+    "changes": {
+      "difficulty": {
+        "from": {
+          "sports": 4,
+          "entertainment": 5,
+          "current_affairs": 4
+        },
+        "to": {
+          "sports": 4,
+          "entertainment": 5,
+          "current_affairs": 5
+        }
+      },
+      "rules": {
+        "from": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms.",
+          "Avoid arbitrary first names or obscure minor-entity names that cannot be reasonably inferred without reading the full article."
+        ],
+        "to": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms.",
+          "Avoid arbitrary first names or obscure minor-entity names that cannot be reasonably inferred without reading the full article.",
+          "Avoid clues whose answers are easily guessed from broad category labels, standard news collocations, or stock phrasing alone, especially for short 3-4 letter words."
+        ]
+      }
+    },
+    "reason": "After hitting 5/6/5 in round 3 with these same settings, round 4 drifted too easy (sports_fan: 8, entertainment_fan: 6, current_affairs_fan: 7) because 6 of 8 clues were solved by all three personas directly from broad category labels, stock phrasing, standard news collocations, or short answer pools (DOUBT, LORDS, MAJOR, FLUID, FOG, AXE), while only CLOVES and TWIG posed cross-topic resistance. Raising current_affairs difficulty by +1 specifically pushes down sports_fan (who is furthest above target at 8 and swept all three current_affairs words) while allowing entertainment_fan (at 6) to absorb a slight drop toward 5 without collapsing below 5. Adding a fourth rule targeting easily guessed category/collocation/stock-phrasing cues (especially for short words) tightens difficulty across all topics, which should also pull current_affairs_fan down from 7 into 5-6. Keeping sports and entertainment difficulty, headline_share (0.4), and topic_mix (3/2/3, noting this puzzle actually dealt 4 sports and only 1 entertainment word) unchanged keeps the adjustment small and avoids overcorrecting entertainment_fan, which previously dropped to 4 when headline_share was lowered to 0.3."
+  },
+  {
+    "round": 5,
+    "date": "2026-12-26",
+    "solved": {
+      "sports_fan": 4,
+      "entertainment_fan": 4,
+      "current_affairs_fan": 4
+    },
+    "changes": {
+      "difficulty": {
+        "from": {
+          "sports": 4,
+          "entertainment": 5,
+          "current_affairs": 5
+        },
+        "to": {
+          "sports": 4,
+          "entertainment": 5,
+          "current_affairs": 4
+        }
+      },
+      "headline_share": {
+        "from": 0.4,
+        "to": 0.5
+      },
+      "rules": {
+        "from": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms.",
+          "Avoid arbitrary first names or obscure minor-entity names that cannot be reasonably inferred without reading the full article.",
+          "Avoid clues whose answers are easily guessed from broad category labels, standard news collocations, or stock phrasing alone, especially for short 3-4 letter words."
+        ],
+        "to": [
+          "Favor article-specific details over general knowledge, textbook definitions, or widely known background facts.",
+          "Keep clues indirect by using a single subtle reference instead of combining multiple identifying hints or giveaway synonyms.",
+          "Avoid arbitrary first names or obscure minor-entity names that cannot be reasonably inferred without reading the full article.",
+          "Avoid clues whose answers are easily guessed from broad category labels, standard news collocations, or stock phrasing alone, especially for short 3-4 letter words.",
+          "Ensure clues still narrow down to a single inferable answer rather than relying on ambiguous metaphors, similes, or insider details where many common words fit equally well."
+        ]
+      }
+    },
+    "reason": "Every persona fell just below target at 4/8 in round 5 after round 4's +1 hike to current_affairs and the new fourth rule swung the puzzle from 8/6/7 down to 4/4/4. Each persona solved all of its own topic's words (sports: 3/3, entertainment: 3/3, current_affairs: 2/2), but entertainment words yielded 0/6 cross-topic solves and 5A/4D were also unsolvable out-of-topic because clues relied on ambiguous metaphors, similes, or narrow trivia with many equally plausible answers (STAGS drew SWINE/SQUID, SOBER drew SLEEP/SHOCK, RAIN, CASTLE, HULL). Reverting current_affairs difficulty by -1 returns the difficulty vector to the proven 4/5/4 balance from round 3 (5/6/5) while keeping rule 4 in place to guard against round 4-style collocation giveaways. Raising headline_share by +0.1 (to 0.5) offers a modest, even lift across all three personas\u2014especially entertainment_fan, who gave up with four blanks\u2014and adding a fifth rule steers clues away from ambiguous metaphors/similes toward fairer, uniquely inferable answers without altering topic_mix."
+  }
+]

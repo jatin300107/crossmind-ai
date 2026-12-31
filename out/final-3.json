@@ -1,0 +1,264 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-21",
+  "grid": [
+    "#########",
+    "###PUBS##",
+    "#####L#L#",
+    "###H#O#I#",
+    "##FIST#B#",
+    "###L###R#",
+    "##BLU##A#",
+    "####A##R#",
+    "##POETRY#"
+  ],
+  "words": [
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "FIST",
+      "clue": "'___ of sound': Bob Crewe's phrase for the Four Seasons' modern punch",
+      "topic": "entertainment",
+      "source": {
+        "title": "Doo-wop, psychedelia, disco \u2026 Frankie Valli had a sound for every season of American pop | Alexis Petridis",
+        "url": "https://www.theguardian.com/music/2026/dec/21/frankie-valli-four-seasons-tribute",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "BLOT",
+      "clue": "Indelible campaign mark Arsenal incurred on penalties at Fleetwood",
+      "topic": "sports",
+      "source": {
+        "title": "Arsenal\u2019s resolution for 2027: ditch dependency on making things difficult",
+        "url": "https://www.theguardian.com/football/2026/dec/21/arsenal-kai-havertz-manchester-united-premier-league",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "PUBS",
+      "clue": "Doncaster venues where Beau Greaves first took up darts",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves steals the darts spotlight and proves she is world-class, full stop",
+        "url": "https://www.theguardian.com/sport/2026/dec/21/beau-greaves-darts-luke-littler-pdc-world-championship",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "HILL",
+      "clue": "Free Epsom vantage point for walk-up Derby racegoers",
+      "topic": "sports",
+      "source": {
+        "title": "Clamour for switching Derby back to midweek slot is seriously misplaced ",
+        "url": "https://www.theguardian.com/sport/2026/dec/21/clamour-switching-derby-wednesday-slot-seriously-misplaced-horse-racing",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "BLU",
+      "clue": "Vape brand held by the Bristol group rejecting a \u00a329bn takeover",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tobacco firm Imperial Brands rejects fresh \u00a329bn bid from US and Japanese rivals",
+        "url": "https://www.theguardian.com/business/2026/dec/21/tobacco-group-imperial-brands-bid-ftse-100-altria-japan-tobacco",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 5,
+      "answer": "UAE",
+      "clue": "Nation whose alleged Sudan militia backing stirred a UN veto fight",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UN forced to appoint caretaker secretary general as UK row with UAE deepens",
+        "url": "https://www.theguardian.com/world/2026/dec/21/un-caretaker-secretary-general-uk-row-uae-lana-nusseibeh",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "POETRY",
+      "clue": "Creative form idling EIM1 agents used alongside songs to explain a chip",
+      "topic": "current_affairs",
+      "source": {
+        "title": "OpenAI shuts down test model after it creates \u2018daughter\u2019, holds group wedding and starts writing poetry",
+        "url": "https://www.theguardian.com/technology/2026/dec/21/openai-shuts-down-model-daughter-wedding-poetry",
+        "published_date": "2026-12-21"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "LIBRARY",
+      "clue": "Room in Dolly Bantry's home where Christie's 1942 Marple mystery opens",
+      "topic": "entertainment",
+      "source": {
+        "title": "Impossible puzzles, love triangles and corpses in the library: Agatha Christie\u2019s greatest mysteries \u2026 ranked!",
+        "url": "https://www.theguardian.com/culture/2026/dec/21/impossible-puzzles-love-triangles-and-corpses-in-the-library-agatha-christies-greatest-mysteries-ranked",
+        "published_date": "2026-12-21"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PUBS"
+        },
+        {
+          "word": "2D",
+          "guess": "BLOT"
+        },
+        {
+          "word": "3D",
+          "guess": "LIBRARY"
+        },
+        {
+          "word": "4D",
+          "guess": "HILL"
+        },
+        {
+          "word": "5A",
+          "guess": "RITE"
+        },
+        {
+          "word": "6A",
+          "guess": "ELV"
+        },
+        {
+          "word": "7D",
+          "guess": "UAE"
+        },
+        {
+          "word": "6A",
+          "guess": "BLU"
+        },
+        {
+          "word": "8A",
+          "guess": "GENZEY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "LIBRARY"
+        },
+        {
+          "word": "5A",
+          "guess": "FIST"
+        },
+        {
+          "word": "6A",
+          "guess": "ELV"
+        },
+        {
+          "word": "8A",
+          "guess": "POETRY"
+        },
+        {
+          "word": "7D",
+          "guess": "UAE"
+        },
+        {
+          "word": "6A",
+          "guess": "PUF"
+        },
+        {
+          "word": "1A",
+          "guess": "PUBS"
+        },
+        {
+          "word": "2D",
+          "guess": "BLOT"
+        },
+        {
+          "word": "4D",
+          "guess": "HILL"
+        },
+        {
+          "word": "6A",
+          "guess": "ELU"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "BLU"
+        },
+        {
+          "word": "7D",
+          "guess": "UAE"
+        },
+        {
+          "word": "8A",
+          "guess": "POETRY"
+        },
+        {
+          "word": "3D",
+          "guess": "LIBRARY"
+        },
+        {
+          "word": "5A",
+          "guess": "SNDS"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "HILL"
+        },
+        {
+          "word": "5A",
+          "guess": "SOUND"
+        },
+        {
+          "word": "2D",
+          "guess": "INKS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
