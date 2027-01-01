@@ -1,0 +1,1 @@
+{"action": "test_clue", "words": ["META"], "reason": "All other clues are already tested and pass both criteria (unsolvable without the news, solvable with the article). Testing META now leaves one turn to either publish or rewrite it based on the result."}

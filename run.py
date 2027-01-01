@@ -5,6 +5,9 @@ from creator import make_puzzle
 from fetch import fetch_day
 from learn import learn
 from player import play, play_all
+from log import get_logger
+
+logger = get_logger(__name__)
 
 cfg = json.loads(Path("config.json").read_text(encoding="utf-8"))
 OUT = Path("out")
@@ -43,7 +46,7 @@ for i, date in enumerate(cfg["dates"]["train"], 1):
                 "solved": {p["persona"]: p["words_solved"] for p in puzzle["plays"]}, **change})
     save("improvement_log.json", log)
     save(f"config_v{i}.json", new)
-    print(log[-1])
+    logger.info("round done: %s", log[-1])
 
 # pick on the validation day; ties go to the later version
 val = [score(v, [cfg["dates"]["validation"]], 2) for v in versions]
@@ -66,4 +69,4 @@ report = {"validation_scores": val, "chosen_version": best,
           "test_final": score(final, cfg["dates"]["test"], 3),
           "no_news_solved": baseline}
 save("evaluation.json", report)
-print(report)
+logger.info("evaluation: %s", report)

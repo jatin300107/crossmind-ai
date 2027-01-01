@@ -1,0 +1,1 @@
+{"action": "test_clue", "words": ["FRANCO"], "reason": "All other clues have already passed both test checks (unsolved without news, solved with the article); FRANCO is the only untested clue left, so testing it will verify whether it is ready to publish or needs a rewrite."}

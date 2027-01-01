@@ -1,0 +1,1 @@
+{"action": "test_clue", "words": ["FIFA", "META", "ANIMIST"], "reason": "Test the three remaining untested clues (FIFA, META, ANIMIST) to verify they cannot be solved without the news and can be solved with their articles; with 4 turns left we have plenty of room to rewrite any that fail."}

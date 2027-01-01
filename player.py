@@ -2,6 +2,9 @@ import json, re
 from concurrent.futures import ThreadPoolExecutor
 from creator import trim
 from llm import ask
+from log import get_logger
+
+logger = get_logger(__name__)
 
 PERSONAS = {"sports_fan": ("sports", 3), "entertainment_fan": ("entertainment", 4),
             "current_affairs_fan": ("current_affairs", 6)}
@@ -51,6 +54,7 @@ Open words:
         else:
             streak += 1
             wrong.setdefault(word, []).append(guess)
+    logger.info("%s solved %d on %s", persona, len(solved), puzzle["news_date"])
     return {"persona": persona, "attempts": attempts,
             "gave_up": streak >= limit, "words_solved": len(solved)}
 

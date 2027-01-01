@@ -2,6 +2,9 @@ import json, re
 from agent import review
 from grid import build, SIZE, ACROSS
 from llm import ask
+from log import get_logger
+
+logger = get_logger(__name__)
 
 def trim(text):
     return " ".join(text.split()[:400])
@@ -60,6 +63,7 @@ def make_puzzle(cfg, settings, news, date, puzzle_id):
     grid = None
     for attempt in range(3):
         add_valid(pool, extract(cfg, settings, news, attempt), news)
+        logger.info("%s: %d candidates", date, len(pool))
         grid = choose_grid()
         if grid:
             break

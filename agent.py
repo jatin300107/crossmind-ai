@@ -1,5 +1,8 @@
 import json, re
 from llm import ask
+from log import get_logger
+
+logger = get_logger(__name__)
 
 MAX_TURNS = 6
 
@@ -48,6 +51,7 @@ Choose ONE action and return JSON:
 Rewrite when the word is fine but the clue is not. Drop when no clue can make it fair."""
         reply = ask(cfg, "creator", prompt)
         log.append(reply)
+        logger.info("agent: %s, %s", reply.get("action"), reply.get("reason"))
         action = reply.get("action")
         if action == "publish":
             break
